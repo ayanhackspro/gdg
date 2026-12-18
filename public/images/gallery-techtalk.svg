@@ -1,0 +1,32 @@
+<svg width="960" height="600" viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="600" fill="#F8F9FA"/>
+  <path d="M0 440C240 390 420 510 680 430C800 393 890 360 960 390V600H0V440Z" fill="#FEF7E0"/>
+  <circle cx="760" cy="145" r="88" fill="#4285F4" fill-opacity="0.14"/>
+  <circle cx="170" cy="140" r="64" fill="#EA4335" fill-opacity="0.14"/>
+  <!-- Stage screen composition -->
+  <rect x="130" y="92" width="700" height="370" rx="26" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2"/>
+  <rect x="176" y="136" width="136" height="28" rx="14" fill="#E8F0FE"/>
+  <circle cx="196" cy="150" r="6" fill="#4285F4"/>
+  <rect x="210" y="145" width="84" height="10" rx="5" fill="#1967D2"/>
+  <rect x="176" y="192" width="380" height="28" rx="8" fill="#202124"/>
+  <rect x="176" y="236" width="310" height="14" rx="6" fill="#5F6368" fill-opacity="0.45"/>
+  <!-- Architecture diagram nodes on slide -->
+  <rect x="176" y="286" width="150" height="114" rx="18" fill="#E8F0FE" stroke="#4285F4" stroke-width="2"/>
+  <rect x="386" y="286" width="150" height="114" rx="18" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <rect x="596" y="286" width="150" height="114" rx="18" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
+  <path d="M326 343H386M536 343H596" stroke="#202124" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="251" cy="336" r="18" fill="#4285F4"/>
+  <circle cx="461" cy="336" r="18" fill="#FBBC04"/>
+  <circle cx="671" cy="336" r="18" fill="#34A853"/>
+  <rect x="211" y="370" width="80" height="10" rx="5" fill="#202124" fill-opacity="0.7"/>
+  <rect x="421" y="370" width="80" height="10" rx="5" fill="#202124" fill-opacity="0.7"/>
+  <rect x="631" y="370" width="80" height="10" rx="5" fill="#202124" fill-opacity="0.7"/>
+  <!-- Audience rhythm dots -->
+  <circle cx="240" cy="522" r="16" fill="#4285F4"/>
+  <circle cx="312" cy="522" r="16" fill="#EA4335"/>
+  <circle cx="384" cy="522" r="16" fill="#FBBC04"/>
+  <circle cx="456" cy="522" r="16" fill="#34A853"/>
+  <circle cx="528" cy="522" r="16" fill="#DADCE0"/>
+  <circle cx="600" cy="522" r="16" fill="#4285F4"/>
+  <circle cx="672" cy="522" r="16" fill="#34A853"/>
+</svg>

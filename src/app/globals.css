@@ -1,26 +1,251 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gdg-blue: #4285f4;
+  --gdg-red: #ea4335;
+  --gdg-yellow: #fbbc04;
+  --gdg-green: #34a853;
+
+  --bg-primary: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-surface-alt: #f1f3f4;
+
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --border-neutral: #dadce0;
+
+  /* Shared motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border-neutral);
+  --color-surface: var(--bg-surface);
+  --color-google-blue: var(--gdg-blue);
+  --color-google-red: var(--gdg-red);
+  --color-google-yellow: var(--gdg-yellow);
+  --color-google-green: var(--gdg-green);
+
+  --font-sans: var(--font-inter), "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Google Sans Display", "Google Sans", var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-montserrat), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #e8f0fe;
+  color: #1967d2;
+}
+
+/* Subtle Google I/O inspired architectural grid texture */
+.io-dot-grid {
+  background-image: radial-gradient(#dadce0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Editorial container */
+.container-editorial {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Accessible focus style */
+:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: 2px;
+}
+
+/* Native top-layer modal dialog containment, backdrop & enter/exit transitions */
+dialog.lightbox-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+dialog.lightbox-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+
+@starting-style {
+  dialog.lightbox-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+dialog.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(32, 33, 36, 0.85);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+dialog.lightbox-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.lightbox-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Tactile press feedback for buttons & interactive pills */
+.press-feedback {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.press-feedback:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Pointer-gated card hover lift & media zoom (avoids sticky hover on touch) */
+.card-hover-lift {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card-hover-media {
+  transition: transform 500ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .group:hover .card-hover-media {
+    transform: scale(1.03);
+  }
+}
+
+/* Rare empty-state arrival via @starting-style */
+.empty-state-enter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .empty-state-enter {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+/* Reduced motion: gentler opacity-only transitions */
+@media (prefers-reduced-motion: reduce) {
+  dialog.lightbox-dialog,
+  dialog.lightbox-dialog[open] {
+    transform: none;
+    transition:
+      opacity 150ms ease-out,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  dialog.lightbox-dialog::backdrop {
+    transition:
+      opacity 150ms ease-out,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  .press-feedback {
+    transition: opacity 120ms ease-out;
+  }
+
+  .press-feedback:active:not(:disabled) {
+    transform: none;
+    opacity: 0.88;
+  }
+
+  .card-hover-lift,
+  .card-hover-media {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover-lift:hover,
+    .group:hover .card-hover-media {
+      transform: none;
+    }
+  }
+
+  .empty-state-enter {
+    transition: opacity 150ms ease-out;
+  }
+
+  @starting-style {
+    .empty-state-enter {
+      opacity: 0;
+      transform: none;
+    }
+  }
 }

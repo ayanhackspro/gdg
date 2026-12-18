@@ -1,0 +1,32 @@
+<svg width="960" height="600" viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="600" fill="#F8F9FA"/>
+  <circle cx="800" cy="140" r="140" fill="#E6F4EA"/>
+  <circle cx="150" cy="470" r="120" fill="#E8F0FE"/>
+  <rect x="84" y="74" width="792" height="452" rx="28" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2"/>
+  <!-- Map Grid Panel -->
+  <rect x="116" y="106" width="468" height="388" rx="20" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.5"/>
+  <path d="M116 220H584M116 340H584M260 106V494M420 106V494" stroke="#DADCE0" stroke-width="1.5"/>
+  <path d="M140 430C220 380 280 260 390 250C470 242 520 180 564 140" stroke="#34A853" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <!-- Pins -->
+  <circle cx="260" cy="296" r="24" fill="#34A853" fill-opacity="0.2"/>
+  <circle cx="260" cy="296" r="12" fill="#34A853"/>
+  <circle cx="404" cy="248" r="28" fill="#4285F4" fill-opacity="0.2"/>
+  <circle cx="404" cy="248" r="13" fill="#4285F4"/>
+  <circle cx="512" cy="182" r="22" fill="#FBBC04" fill-opacity="0.28"/>
+  <circle cx="512" cy="182" r="11" fill="#FBBC04"/>
+  <!-- Right metrics / layers -->
+  <rect x="614" y="106" width="230" height="114" rx="18" fill="#E6F4EA" stroke="#34A853" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="638" y="132" width="94" height="10" rx="5" fill="#137333" fill-opacity="0.7"/>
+  <rect x="638" y="156" width="144" height="18" rx="6" fill="#202124"/>
+  <rect x="638" y="186" width="110" height="8" rx="4" fill="#137333" fill-opacity="0.5"/>
+
+  <rect x="614" y="242" width="230" height="114" rx="18" fill="#E8F0FE" stroke="#4285F4" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="638" y="268" width="108" height="10" rx="5" fill="#1967D2" fill-opacity="0.7"/>
+  <rect x="638" y="292" width="132" height="18" rx="6" fill="#202124"/>
+  <rect x="638" y="322" width="92" height="8" rx="4" fill="#1967D2" fill-opacity="0.5"/>
+
+  <rect x="614" y="378" width="230" height="116" rx="18" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="638" y="404" width="160" height="12" rx="6" fill="#202124" fill-opacity="0.8"/>
+  <rect x="638" y="430" width="182" height="10" rx="5" fill="#5F6368" fill-opacity="0.45"/>
+  <rect x="638" y="452" width="130" height="10" rx="5" fill="#5F6368" fill-opacity="0.45"/>
+</svg>
