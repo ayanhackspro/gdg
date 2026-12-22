@@ -80,7 +80,7 @@ export default function RootLayout({
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/gdg-mark.svg`,
+    logo: `${siteConfig.url}/site-icon.png`,
     sameAs,
     address: {
       "@type": "PostalAddress",

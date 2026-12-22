@@ -183,10 +183,10 @@ export function WhatWeDoSection() {
                 </div>
               </div>
               <Link
-                href="/resources"
+                href="/roadmaps"
                 className="press-feedback inline-flex shrink-0 items-center gap-2 rounded-full bg-[#202124] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4285F4]"
               >
-                <span>Browse resources</span>
+                <span>Browse roadmaps</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
             </div>

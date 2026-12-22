@@ -57,8 +57,8 @@ const CHAPTER_TABS: ChapterTab[] = [
       "Students teaching students across CSE, IT, BCA, and MCA.",
       "A welcoming space to try ideas early and ship them.",
     ],
-    ctaLabel: "Explore resources",
-    ctaHref: "/resources",
+    ctaLabel: "Explore roadmaps",
+    ctaHref: "/roadmaps",
     Icon: SparkStarIcon,
   },
   {

@@ -83,10 +83,10 @@ export default function ProjectsPage() {
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/resources"
+                  href="/roadmaps"
                   className="press-feedback inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-6 py-3 text-sm font-semibold text-[#202124] hover:bg-[#F8F9FA]"
                 >
-                  <span>Browse resources</span>
+                  <span>Browse roadmaps</span>
                   <ArrowRightIcon className="h-4 w-4 text-[#5F6368]" />
                 </Link>
               </div>

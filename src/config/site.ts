@@ -50,7 +50,6 @@ export const siteConfig = {
     { href: "/events", label: "Events" },
     { href: "/projects", label: "Projects" },
     { href: "/roadmaps", label: "Roadmaps" },
-    { href: "/resources", label: "Resources" },
     { href: "/team", label: "Team" },
   ],
 

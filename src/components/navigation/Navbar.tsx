@@ -21,7 +21,6 @@ const MOBILE_ROUTE_DOTS: Record<string, string> = {
   "/events": "#FBBC04",
   "/projects": "#34A853",
   "/roadmaps": "#4285F4",
-  "/resources": "#FBBC04",
   "/team": "#EA4335",
 };
 

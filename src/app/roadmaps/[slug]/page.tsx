@@ -92,7 +92,7 @@ export default async function RoadmapDetailPage({
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/gdg-mark.svg`,
+        url: `${siteConfig.url}/site-icon.png`,
       },
     },
     proficiencyLevel: roadmap.level,
@@ -477,10 +477,10 @@ export default async function RoadmapDetailPage({
               </h2>
             </div>
             <Link
-              href="/resources"
+              href="/roadmaps"
               className="print-hide text-sm font-semibold text-[#1967D2] hover:underline"
             >
-              See full resource library →
+              Browse all roadmaps →
             </Link>
           </div>
 

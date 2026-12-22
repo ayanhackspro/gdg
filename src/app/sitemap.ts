@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/events",
     "/projects",
-    "/resources",
     "/roadmaps",
     "/team",
     "/join",

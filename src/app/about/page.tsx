@@ -266,18 +266,18 @@ export default function AboutPage() {
                   <LearningCircuitIcon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[#202124]">
-                  Shared resources
+                  Practical roadmaps
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5F6368]">
-                  Official Google docs and useful guides stay in one place so every new
-                  batch can pick them up easily.
+                  Step-by-step guides and downloadable PDFs stay in one place so every
+                  new batch can pick them up easily.
                 </p>
               </div>
               <Link
-                href="/resources"
+                href="/roadmaps"
                 className="press-feedback inline-flex shrink-0 items-center gap-2 rounded-full bg-[#202124] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4285F4]"
               >
-                <span>Open resources</span>
+                <span>Open roadmaps</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
             </div>

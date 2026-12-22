@@ -41,11 +41,11 @@ const JOIN_PATHS: JoinPath[] = [
       "You don't need hackathon wins or strong GitHub history. Show up to one intro session and start from there.",
     steps: [
       "Join the chapter free on the official GDG page.",
-      "Pick one starter guide on the Resources page (Web, Flutter, or Gemini API).",
+      "Pick one starter guide on the Roadmaps page (Vibe Coding, Web, Flutter, or AI).",
       "Come to our next workshop and ask questions freely during setup.",
     ],
-    ctaLabel: "Open resources",
-    ctaHref: "/resources",
+    ctaLabel: "Open roadmaps",
+    ctaHref: "/roadmaps",
     Icon: LearnPillarIcon,
   },
   {
