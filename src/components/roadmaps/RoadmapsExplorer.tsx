@@ -135,6 +135,94 @@ function TrackGraphic({ slug }: { slug: string }) {
     );
   }
 
+  if (slug === "mcp") {
+    return (
+      <div
+        className="flex items-center justify-between gap-2 rounded-2xl border border-[#4285F4]/25 bg-[#E8F0FE] p-4"
+        aria-hidden="true"
+      >
+        <span className="rounded-lg bg-white px-2.5 py-1.5 font-mono text-[10px] font-bold text-[#202124] shadow-2xs">
+          Host
+        </span>
+        <span className="h-[2px] flex-1 bg-[#4285F4]/45" />
+        <span className="rounded-lg bg-[#4285F4] px-2.5 py-1.5 font-mono text-[10px] font-bold text-white shadow-2xs">
+          MCP
+        </span>
+        <span className="h-[2px] flex-1 bg-[#4285F4]/45" />
+        <span className="rounded-lg bg-white px-2.5 py-1.5 font-mono text-[10px] font-bold text-[#1967D2] shadow-2xs">
+          Tools
+        </span>
+      </div>
+    );
+  }
+
+  if (slug === "agent-skills") {
+    return (
+      <div
+        className="flex items-center justify-between gap-3 rounded-2xl border border-[#34A853]/25 bg-[#E6F4EA] p-4"
+        aria-hidden="true"
+      >
+        <div className="space-y-1.5">
+          <span className="inline-block rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#137333] shadow-2xs">
+            SKILL.md
+          </span>
+          <div className="h-2 w-24 rounded-full bg-white/90" />
+          <div className="h-2 w-16 rounded-full bg-[#34A853]/35" />
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="rounded bg-white px-2 py-0.5 font-mono text-[9px] font-semibold text-[#5F6368]">
+            rules
+          </span>
+          <span className="rounded bg-white px-2 py-0.5 font-mono text-[9px] font-semibold text-[#5F6368]">
+            scripts
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "ai-agents") {
+    return (
+      <div
+        className="flex items-center justify-between gap-2 rounded-2xl border border-[#EA4335]/25 bg-[#FCE8E6] p-4"
+        aria-hidden="true"
+      >
+        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#C5221F]">
+          <span className="rounded-md bg-white px-2 py-1 shadow-2xs">Plan</span>
+          <span>→</span>
+          <span className="rounded-md bg-[#EA4335] px-2 py-1 text-white shadow-2xs">
+            Tool
+          </span>
+          <span>→</span>
+          <span className="rounded-md bg-white px-2 py-1 shadow-2xs">Check</span>
+        </div>
+        <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[9px] font-semibold text-[#5F6368]">
+          max: 6
+        </span>
+      </div>
+    );
+  }
+
+  if (slug === "context-engineering") {
+    return (
+      <div
+        className="flex items-center justify-between gap-3 rounded-2xl border border-[#FBBC04]/45 bg-[#FEF7E0] p-4"
+        aria-hidden="true"
+      >
+        <div className="flex-1 space-y-1.5">
+          <span className="inline-block rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#B06000] shadow-2xs">
+            AGENTS.md
+          </span>
+          <div className="h-2 w-full rounded-full bg-[#FBBC04]/40" />
+          <div className="h-2 w-2/3 rounded-full bg-white/90" />
+        </div>
+        <span className="rounded-xl bg-white px-2.5 py-2 font-mono text-[10px] font-bold text-[#B06000] shadow-2xs">
+          Signal
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className="flex items-center justify-between gap-3 rounded-2xl border border-[#34A853]/25 bg-[#E6F4EA] p-4"
@@ -227,11 +315,19 @@ export function RoadmapsExplorer({ roadmaps }: RoadmapsExplorerProps) {
   const vibeGuide = roadmaps.find((r) => r.slug === "professional-vibe-coding");
   const devopsGuide = roadmaps.find((r) => r.slug === "devops");
   const seoGuide = roadmaps.find((r) => r.slug === "seo");
+  const agentSlugs = new Set([
+    "mcp",
+    "agent-skills",
+    "ai-agents",
+    "context-engineering",
+  ]);
+  const agentGuides = roadmaps.filter((r) => agentSlugs.has(r.slug));
   const secondaryGuides = roadmaps.filter(
     (r) =>
       r.slug !== "professional-vibe-coding" &&
       r.slug !== "devops" &&
-      r.slug !== "seo"
+      r.slug !== "seo" &&
+      !agentSlugs.has(r.slug)
   );
 
   const resetFilters = () => {
@@ -521,6 +617,70 @@ export function RoadmapsExplorer({ roadmaps }: RoadmapsExplorerProps) {
               );
             })}
           </div>
+
+          {/* Row 4: Dedicated 2x2 AI Systems & Agents Grid */}
+          {agentGuides.length > 0 && (
+            <div className="pt-4">
+              <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5F6368]">
+                    AI Systems &amp; Agents Series
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-[#202124] sm:text-2xl">
+                    MCP, Agent Skills, and context workflows.
+                  </h3>
+                </div>
+                <span className="rounded-full border border-[#DADCE0] bg-white px-3 py-1 font-mono text-[11px] text-[#5F6368]">
+                  {agentGuides.length} guides
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {agentGuides.map((guide) => {
+                  const colors = getGoogleColorStyles(guide.accentColor);
+                  const done = progressMap[guide.slug] ?? 0;
+                  const total = getStepCount(guide);
+
+                  return (
+                    <Link
+                      key={guide.slug}
+                      href={`/roadmaps/${guide.slug}`}
+                      className="card-hover-lift group flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-6 hover:border-[#202124]/25 hover:shadow-md sm:p-7"
+                    >
+                      <div>
+                        <TrackGraphic slug={guide.slug} />
+
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${colors.bgSoft} ${colors.text}`}
+                          >
+                            {guide.category}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#5F6368]">
+                            {done > 0
+                              ? `${done}/${total} done`
+                              : `${guide.phases.length} phases · ${total} steps`}
+                          </span>
+                        </div>
+
+                        <h4 className="mt-4 font-display text-xl font-bold tracking-tight text-[#202124] group-hover:text-[#1967D2] sm:text-2xl">
+                          {guide.title}
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-[#5F6368]">
+                          {guide.tagline}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between border-t border-[#DADCE0]/70 pt-4 text-sm font-semibold text-[#1967D2]">
+                        <span>Open guide</span>
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         /* Filtered / Searched Grid */

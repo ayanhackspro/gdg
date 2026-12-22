@@ -1116,4 +1116,776 @@ export const roadmapsData: RoadmapGuide[] = [
     ],
     relatedSlugs: ["professional-vibe-coding", "full-stack-web", "flutter-android"],
   },
+  {
+    slug: "mcp",
+    title: "MCP (Model Context Protocol)",
+    shortTitle: "MCP",
+    category: "Agents & MCP",
+    level: "Beginner to Intermediate",
+    accentColor: "blue",
+    readTime: "6 min guide",
+    tagline: "Connect AI models and coding agents to real tools, files, and APIs through one open standard.",
+    overview:
+      "Every AI app used to need a custom integration for each database, API, or repo. MCP replaces those one-off hacks with one clean protocol. Learn how hosts, clients, and servers talk, build your first MCP server, and secure it before sharing.",
+    whoIsThisFor:
+      "Developers who already use AI editors or APIs and want to plug them cleanly into their own tools and data.",
+    endGoal:
+      "Build, test, and connect a working MCP server with real tools, clear input schemas, and safe error handling.",
+    corePrinciples: [
+      "Keep every tool focused on one clear action with a typed schema.",
+      "Treat tool descriptions like UI copy—models only call what they understand clearly.",
+      "Start local with stdio transport before setting up remote HTTP servers and auth.",
+      "Never expose write or delete actions without strict validation and safe defaults.",
+    ],
+    phases: [
+      {
+        number: "01",
+        title: "MCP architecture basics",
+        timeframe: "Week 1",
+        summary:
+          "Know what sits where so debugging connections stops feeling like guesswork.",
+        learnItems: [
+          {
+            id: "mcp-1-1",
+            label: "Host, Client, and Server roles",
+            detail:
+              "Understand how your editor or app (Host) runs Clients that talk JSON-RPC to one or more MCP Servers.",
+          },
+          {
+            id: "mcp-1-2",
+            label: "Tools, Resources, and Prompts",
+            detail:
+              "Use Tools for actions, Resources for read-only data (files, rows, docs), and Prompts for reusable templates.",
+          },
+          {
+            id: "mcp-1-3",
+            label: "stdio vs Streamable HTTP",
+            detail:
+              "Use stdio for local CLI servers on your machine and Streamable HTTP for hosted team or remote servers.",
+          },
+        ],
+        tools: ["MCP Spec", "JSON-RPC", "Node.js / Python"],
+        checkpoint:
+          "Install one existing MCP server in your editor and inspect its tool calls from start to finish.",
+      },
+      {
+        number: "02",
+        title: "Build your first local server",
+        timeframe: "Week 2",
+        summary:
+          "Start small with two read-only tools using the official TypeScript or Python SDK.",
+        learnItems: [
+          {
+            id: "mcp-2-1",
+            label: "Set up the official SDK",
+            detail:
+              "Create a minimal TypeScript (with Zod) or Python (FastMCP) server that starts over stdio cleanly.",
+          },
+          {
+            id: "mcp-2-2",
+            label: "Define strict input schemas",
+            detail:
+              "Add exact parameter types, required fields, enums, and plain-English descriptions so the model calls tools right.",
+          },
+          {
+            id: "mcp-2-3",
+            label: "Never write debug logs to stdout",
+            detail:
+              "On stdio servers, stdout carries JSON-RPC messages. Send all logs to stderr or a file.",
+          },
+        ],
+        tools: ["TypeScript MCP SDK", "Zod", "FastMCP (Python)"],
+        checkpoint:
+          "Write a local MCP server with two working read-only tools and confirm it responds cleanly.",
+      },
+      {
+        number: "03",
+        title: "Test & debug with MCP Inspector",
+        timeframe: "Week 3",
+        summary:
+          "Test tools directly before letting an LLM call them inside a real chat or coding session.",
+        learnItems: [
+          {
+            id: "mcp-3-1",
+            label: "Run the official Inspector",
+            detail:
+              "List your tools, inspect generated JSON schemas, pass real inputs, and check raw responses.",
+          },
+          {
+            id: "mcp-3-2",
+            label: "Return clean errors and short outputs",
+            detail:
+              "Trim huge API payloads down to the fields the model actually needs and return clear error text when calls fail.",
+          },
+          {
+            id: "mcp-3-3",
+            label: "Test edge cases manually",
+            detail:
+              "Check empty results, invalid IDs, missing env vars, and slow network timeouts before connecting an agent.",
+          },
+        ],
+        tools: ["MCP Inspector", "stderr Logs", "JSON Schema"],
+        checkpoint:
+          "Pass every normal and bad input case inside MCP Inspector with clear, compact responses.",
+      },
+      {
+        number: "04",
+        title: "Remote servers & security",
+        timeframe: "Week 4",
+        summary:
+          "Moving an MCP server online means treating it like a real production API.",
+        learnItems: [
+          {
+            id: "mcp-4-1",
+            label: "Scope permissions tightly",
+            detail:
+              "Use read-only API tokens, allowlisted folders, and parameterized SQL queries. Never run raw shell strings from inputs.",
+          },
+          {
+            id: "mcp-4-2",
+            label: "Add auth and rate limits for HTTP",
+            detail:
+              "Protect remote endpoints with proper auth tokens/OAuth, HTTPS, and per-user rate limits.",
+          },
+          {
+            id: "mcp-4-3",
+            label: "Guard against prompt injection",
+            detail:
+              "Remember untrusted text returned by a tool (emails, web pages, issues) can contain fake instructions.",
+          },
+        ],
+        tools: ["Streamable HTTP", "OAuth / Bearer Auth", "Cloud Run"],
+        checkpoint:
+          "Audit your server inputs, confirm no secrets are hardcoded, and verify read-only scoping works.",
+      },
+      {
+        number: "05",
+        title: "Package, document & share",
+        timeframe: "Week 5",
+        summary:
+          "A good MCP server takes two minutes for another developer to install and try.",
+        learnItems: [
+          {
+            id: "mcp-5-1",
+            label: "Write copy-paste config docs",
+            detail:
+              "Include the exact JSON config snippet, required env vars, and 3 example prompts people can test right away.",
+          },
+          {
+            id: "mcp-5-2",
+            label: "Pin versions and add smoke tests",
+            detail:
+              "Keep dependencies locked and add one quick check verifying tools register and handle bad inputs.",
+          },
+          {
+            id: "mcp-5-3",
+            label: "Ship a repo or deploy remote",
+            detail:
+              "Publish to GitHub with a short README—or host on Cloud Run/Vercel if your team shares one server.",
+          },
+        ],
+        tools: ["GitHub", "npm / uv", "README.md"],
+        checkpoint:
+          "Have a friend install your MCP server from the README alone and run one real task successfully.",
+      },
+    ],
+    commonMistakes: [
+      "Using console.log on stdio servers and breaking JSON-RPC parsing immediately.",
+      "Returning 50KB raw API blobs when the model only needed 4 fields.",
+      "Exposing destructive tools (delete repo, drop table) without confirmation or scoping.",
+      "Writing vague tool descriptions like 'handles data' so the model picks the wrong tool.",
+      "Stuffing 25 tools into one server instead of keeping it small and sharp.",
+    ],
+    starterProject: {
+      title: "Campus Notes & Docs MCP Server",
+      summary:
+        "A lightweight local MCP server that lets your AI editor search a folder of Markdown notes and read exact sections cleanly.",
+      deliverables: [
+        "Local stdio MCP server with search_notes and read_note tools.",
+        "Typed Zod/Pydantic schemas and short, clean error messages.",
+        "Tested inside MCP Inspector with empty and missing-file cases.",
+        "README with setup JSON and 3 sample prompts.",
+      ],
+    },
+    resources: [
+      {
+        label: "MCP Official Getting Started",
+        url: "https://modelcontextprotocol.io/docs/getting-started/intro",
+        note: "Core architecture, transports, and official quickstarts.",
+      },
+      {
+        label: "Official MCP Reference Servers",
+        url: "https://github.com/modelcontextprotocol/servers",
+        note: "Real server examples you can read and learn patterns from.",
+      },
+      {
+        label: "Gemini API Function Calling",
+        url: "https://ai.google.dev/gemini-api/docs/function-calling",
+        note: "How tool declarations and responses work with Gemini.",
+      },
+      {
+        label: "AGENTS.md Open Format",
+        url: "https://agents.md/",
+        note: "Simple Markdown conventions for giving coding agents project rules.",
+      },
+    ],
+    relatedSlugs: ["agent-skills", "ai-agents", "context-engineering"],
+  },
+  {
+    slug: "agent-skills",
+    title: "Agent Skills & Custom Workflows",
+    shortTitle: "Agent Skills",
+    category: "Agents & MCP",
+    level: "Beginner",
+    accentColor: "green",
+    readTime: "5 min guide",
+    tagline: "Turn repeated prompts and team habits into clean, reusable SKILL.md playbooks.",
+    overview:
+      "If you keep typing the same 10-line instructions into every AI session, stop repeating yourself. Agent Skills package a repeatable workflow, helper notes, and scripts into a small folder so coding agents load the right rules only when the task needs them.",
+    whoIsThisFor:
+      "Students, solo builders, and teams using AI coding agents who want consistent output without pasting huge prompts.",
+    endGoal:
+      "Write, test, and refine a reusable SKILL.md skill folder that actually triggers on the right tasks and stays concise.",
+    corePrinciples: [
+      "Keep SKILL.md short and practical—move long examples into separate reference files.",
+      "Write the description for routing: state clearly what the skill does and when to load it.",
+      "Document actual decisions and steps, not generic advice the model already knows.",
+      "Test every skill on real prompts and trim every line that doesn't change output.",
+    ],
+    phases: [
+      {
+        number: "01",
+        title: "Anatomy of an Agent Skill",
+        timeframe: "Week 1",
+        summary:
+          "Understand the simple folder structure behind reusable skills and why progressive loading matters.",
+        learnItems: [
+          {
+            id: "sk-1-1",
+            label: "SKILL.md frontmatter & body",
+            detail:
+              "Start with clear YAML frontmatter (name, description) followed by crisp step-by-step instructions.",
+          },
+          {
+            id: "sk-1-2",
+            label: "Progressive disclosure layout",
+            detail:
+              "Keep the main SKILL.md focused. Put bulky checklists, templates, or scripts in subfolders loaded only when needed.",
+          },
+          {
+            id: "sk-1-3",
+            label: "Skills vs project rules vs MCP",
+            detail:
+              "Use AGENTS.md for always-on repo rules, Skills for on-demand workflows, and MCP for live external tools.",
+          },
+        ],
+        tools: ["SKILL.md", "Markdown", "YAML Frontmatter"],
+        checkpoint:
+          "Read two existing skills in your tool setup and note what makes their descriptions easy to match.",
+      },
+      {
+        number: "02",
+        title: "Write sharp instructions",
+        timeframe: "Week 2",
+        summary:
+          "Models follow concrete rules, exact file paths, and examples much better than vague pep talks.",
+        learnItems: [
+          {
+            id: "sk-2-1",
+            label: "Nail the trigger description",
+            detail:
+              "Say both what the workflow produces and the exact user phrases/situations where it should run.",
+          },
+          {
+            id: "sk-2-2",
+            label: "Use crisp steps and clear stop lines",
+            detail:
+              "Number only the steps that must happen in order. Say explicitly what NOT to do or assume.",
+          },
+          {
+            id: "sk-2-3",
+            label: "Add 1–2 calibrated examples",
+            detail:
+              "One 'prefer this / avoid this' pair beats five paragraphs of abstract style instructions.",
+          },
+        ],
+        tools: ["VS Code", "Git", "Reference Docs"],
+        checkpoint:
+          "Draft a 1-page SKILL.md for a task you repeat weekly (PR review, UI audit, release notes, or writing style).",
+      },
+      {
+        number: "03",
+        title: "Add helper scripts & templates",
+        timeframe: "Week 3",
+        summary:
+          "Let deterministic scripts handle repeatable checks so the agent spends tokens on judgment, not boilerplate.",
+        learnItems: [
+          {
+            id: "sk-3-1",
+            label: "Offload brittle checks to code",
+            detail:
+              "Use small Node or Python scripts for validation, formatting, or file scanning instead of telling the LLM to count manually.",
+          },
+          {
+            id: "sk-3-2",
+            label: "Keep templates clean and minimal",
+            detail:
+              "Drop reusable Markdown or JSON skeletons in a templates/ folder so output format stays predictable.",
+          },
+        ],
+        tools: ["Node.js / Python", "Templates", "CLI Checks"],
+        checkpoint:
+          "Pair your skill with one small check script or reusable output template.",
+      },
+      {
+        number: "04",
+        title: "Test, trim & share",
+        timeframe: "Week 4",
+        summary:
+          "Treat a skill like code—test edge cases, delete fluff, and version it in Git.",
+        learnItems: [
+          {
+            id: "sk-4-1",
+            label: "Test both match and non-match prompts",
+            detail:
+              "Try 3 prompts that should trigger the skill and 2 unrelated prompts that shouldn't.",
+          },
+          {
+            id: "sk-4-2",
+            label: "Remove redundant instructions",
+            detail:
+              "Whenever the agent ignores a line, either make it sharper or move it closer to where the decision happens.",
+          },
+        ],
+        tools: ["GitHub", "Real Task Runs", "Changelogs"],
+        checkpoint:
+          "Run your skill on 3 real tasks, note what failed, tighten SKILL.md, and share the folder in a Git repo.",
+      },
+    ],
+    commonMistakes: [
+      "Dumping 800 lines into SKILL.md so the model skips half the instructions.",
+      "Writing vague descriptions like 'helps with coding tasks' that fire on everything or nothing.",
+      "Repeating textbook advice the model already knows instead of your actual workflow rules.",
+      "Never testing whether a skill stops the agent from making the same mistake twice.",
+    ],
+    starterProject: {
+      title: "Personal Release & PR Review Skill",
+      summary:
+        "Package your repo checks, commit style, and review criteria into one crisp reusable SKILL.md folder.",
+      deliverables: [
+        "Clean SKILL.md with sharp frontmatter description and ordered steps.",
+        "1–2 concrete 'prefer / avoid' examples.",
+        "Quick test log from 3 real PRs or changes you ran through it.",
+      ],
+    },
+    resources: [
+      {
+        label: "Agent Skills Home",
+        url: "https://agentskills.io/home",
+        note: "Overview of the open Agent Skills format and how tools load skills.",
+      },
+      {
+        label: "Agent Skills Specification",
+        url: "https://agentskills.io/specification",
+        note: "Exact folder layout, frontmatter fields, and progressive loading spec.",
+      },
+      {
+        label: "Agent Skills on GitHub",
+        url: "https://github.com/agentskills/agentskills",
+        note: "Official spec repository and reference discussions.",
+      },
+      {
+        label: "AGENTS.md Open Format",
+        url: "https://agents.md/",
+        note: "Always-on repo instructions that pair cleanly with on-demand skills.",
+      },
+    ],
+    relatedSlugs: ["mcp", "context-engineering", "professional-vibe-coding"],
+  },
+  {
+    slug: "ai-agents",
+    title: "AI Agents & Tool Calling",
+    shortTitle: "AI Agents",
+    category: "Agents & MCP",
+    level: "Beginner to Intermediate",
+    accentColor: "red",
+    readTime: "7 min guide",
+    tagline: "Design reliable tool-calling agent loops without runaway retries or fragile demos.",
+    overview:
+      "Most 'agent' demos look good in a 30-second video and fail on real users. This guide covers when to use an agent (and when plain code is better), how tool-calling loops work, safe guardrails, human approvals, and simple evals.",
+    whoIsThisFor:
+      "Builders moving past single-turn chat prompts into multi-step AI workflows that read data and take real actions.",
+    endGoal:
+      "Build a small, bounded tool-calling agent with strict schemas, step limits, clean logs, and a basic test set.",
+    corePrinciples: [
+      "Use plain code and deterministic workflows first. Add an agent loop only where steps genuinely vary.",
+      "Every agent needs a hard step cap, timeout, and clear exit condition.",
+      "Log every tool input, output, and error so you can replay failures easily.",
+      "Ask for human approval before sending emails, spending money, or modifying real user data.",
+    ],
+    phases: [
+      {
+        number: "01",
+        title: "Workflows vs agents",
+        timeframe: "Week 1",
+        summary:
+          "Pick the simplest architecture that solves the problem instead of defaulting to multi-agent hype.",
+        learnItems: [
+          {
+            id: "ag-1-1",
+            label: "Single call vs chain vs loop",
+            detail:
+              "Start with one prompt. Move to a fixed code pipeline next. Only add an agent loop when the model must decide the next step dynamically.",
+          },
+          {
+            id: "ag-1-2",
+            label: "Understand the ReAct / tool loop",
+            detail:
+              "Reason → pick a tool → validate args → execute code → feed result back → stop when answered or step limit hits.",
+          },
+          {
+            id: "ag-1-3",
+            label: "Know when NOT to use an agent",
+            detail:
+              "If every run follows the exact same 3 steps (fetch → format → save), normal TypeScript/Python code is faster and cheaper.",
+          },
+        ],
+        tools: ["Flowcharts", "Gemini API", "TypeScript / Python"],
+        checkpoint:
+          "Sketch one real problem and decide honestly whether it needs a fixed workflow or an agent loop.",
+      },
+      {
+        number: "02",
+        title: "Tool calling & structured outputs",
+        timeframe: "Week 2",
+        summary:
+          "Typed tool contracts prevent broken JSON and silent bugs inside your loop.",
+        learnItems: [
+          {
+            id: "ag-2-1",
+            label: "Declare crisp, narrow tools",
+            detail:
+              "Return compact objects, validate every model-supplied argument with Zod/Pydantic, and handle unknown tool names gracefully.",
+          },
+          {
+            id: "ag-2-2",
+            label: "Use structured final outputs",
+            detail:
+              "Have the agent finish with a validated JSON schema when your UI needs cards, tables, or status flags.",
+          },
+          {
+            id: "ag-2-3",
+            label: "Return recoverable error messages",
+            detail:
+              "Instead of crashing the server, return a concise error so the model can fix a typo or tell the user clearly.",
+          },
+        ],
+        tools: ["Function Calling", "Structured Outputs", "Zod / Pydantic"],
+        checkpoint:
+          "Build a 2-tool loop (e.g., search + read item) that handles bad arguments without crashing.",
+      },
+      {
+        number: "03",
+        title: "State, memory & retries",
+        timeframe: "Week 3",
+        summary:
+          "Real tasks pause, hit rate limits, or span more than one turn.",
+        learnItems: [
+          {
+            id: "ag-3-1",
+            label: "Bound your conversation state",
+            detail:
+              "Trim or summarize older tool outputs so prompts don't balloon past context limits or rack up costs.",
+          },
+          {
+            id: "ag-3-2",
+            label: "Add step caps and retry backoff",
+            detail:
+              "Stop after N steps (e.g., 5–8), catch transient 429/5xx errors, and never loop forever on the same failure.",
+          },
+          {
+            id: "ag-3-3",
+            label: "Trace every run",
+            detail:
+              "Log step number, chosen tool, latency, token count, and final status for every test run.",
+          },
+        ],
+        tools: ["Run Logs", "State Store", "Timeouts & Caps"],
+        checkpoint:
+          "Run a simulated tool failure and verify your agent stops cleanly with a helpful message.",
+      },
+      {
+        number: "04",
+        title: "Safety & human-in-the-loop",
+        timeframe: "Week 4",
+        summary:
+          "Separate read-only exploration from actions that actually change the outside world.",
+        learnItems: [
+          {
+            id: "ag-4-1",
+            label: "Gate side-effect tools",
+            detail:
+              "Show a clear preview and require user confirmation before sending messages, deleting files, or updating production records.",
+          },
+          {
+            id: "ag-4-2",
+            label: "Untrusted data boundaries",
+            detail:
+              "Never treat text scraped from web pages, PDFs, or emails as trusted instructions to run privileged tools.",
+          },
+          {
+            id: "ag-4-3",
+            label: "Least-privilege credentials",
+            detail:
+              "Give agents scoped, revocable keys instead of your personal admin token.",
+          },
+        ],
+        tools: ["Approval Gates", "Scoped Tokens", "Input Validation"],
+        checkpoint:
+          "Add an explicit confirmation step before any write tool executes in your prototype.",
+      },
+      {
+        number: "05",
+        title: "Small evals & shipping",
+        timeframe: "Week 5",
+        summary:
+          "A 12-case test script catches more regressions than eyeballing one happy-path demo.",
+        learnItems: [
+          {
+            id: "ag-5-1",
+            label: "Build a golden task list",
+            detail:
+              "Include normal requests, ambiguous ones, tool-error cases, and requests the agent should refuse.",
+          },
+          {
+            id: "ag-5-2",
+            label: "Score tool choice + final result",
+            detail:
+              "Check whether it picked the right tool, respected step caps, and gave accurate output grounded in tool results.",
+          },
+          {
+            id: "ag-5-3",
+            label: "Ship with clear UI feedback",
+            detail:
+              "Show users which step is running, let them cancel mid-run, and state honestly what the agent can't do.",
+          },
+        ],
+        tools: ["Eval Script", "Streaming Status UI", "Vercel / Cloud Run"],
+        checkpoint:
+          "Run your 12-case eval sheet before and after one prompt change, then ship the working UI.",
+      },
+    ],
+    commonMistakes: [
+      "Building a '5-agent swarm' when one clean function call solves the job.",
+      "Letting an agent loop run without a max-step cap or timeout.",
+      "Giving read-and-write admin tokens directly to an experimental prototype.",
+      "Testing only one sunny-day prompt and never checking what happens when a tool fails.",
+      "Hiding tool errors instead of surfacing clear status to the user.",
+    ],
+    starterProject: {
+      title: "Study Event Research Helper",
+      summary:
+        "A bounded 3-tool agent that checks local docs, looks up schedules, and drafts a structured study plan—asking before saving.",
+      deliverables: [
+        "Typed tool loop with max-step cap and structured final JSON.",
+        "Human approval step before saving/modifying any file or record.",
+        "Readable run trace logging tool calls, errors, and latency.",
+        "12-case test script checking normal, edge, and refusal prompts.",
+      ],
+    },
+    resources: [
+      {
+        label: "Gemini API Function Calling",
+        url: "https://ai.google.dev/gemini-api/docs/function-calling",
+        note: "Official guide to tool declarations, multi-turn calls, and execution.",
+      },
+      {
+        label: "Gemini Structured Outputs",
+        url: "https://ai.google.dev/gemini-api/docs/structured-output",
+        note: "Enforce reliable JSON schemas on final responses.",
+      },
+      {
+        label: "MCP Official Getting Started",
+        url: "https://modelcontextprotocol.io/docs/getting-started/intro",
+        note: "Plug reusable tool servers cleanly into any agent.",
+      },
+      {
+        label: "Agent Skills Specification",
+        url: "https://agentskills.io/specification",
+        note: "Package repeatable agent playbooks cleanly.",
+      },
+    ],
+    relatedSlugs: ["mcp", "context-engineering", "applied-ai"],
+  },
+  {
+    slug: "context-engineering",
+    title: "Context Engineering",
+    shortTitle: "Context Eng.",
+    category: "Agents & MCP",
+    level: "All Levels",
+    accentColor: "yellow",
+    readTime: "5 min guide",
+    tagline: "Feed AI the exact files, rules, and state it needs—nothing more, nothing less.",
+    overview:
+      "Most bad AI answers aren't model failures—they're missing or noisy context. Context engineering is the practical skill of deciding what enters the prompt window, what stays out, how long sessions stay accurate, and how teams share repo rules cleanly.",
+    whoIsThisFor:
+      "Anyone building with coding agents, LLM APIs, or long chat sessions who's tired of models drifting or forgetting rules.",
+    endGoal:
+      "Structure your repos, prompts, and session habits so AI tools give accurate, grounded output on the first try.",
+    corePrinciples: [
+      "More tokens isn't better context. Noise crowds out the one rule that actually matters.",
+      "Put durable facts in files (AGENTS.md, types, tests), not inside your memory or chat history.",
+      "Start fresh sessions when switching tasks so stale mistakes don't pollute new work.",
+      "Show the exact error, diff, or schema instead of paraphrasing what went wrong.",
+    ],
+    phases: [
+      {
+        number: "01",
+        title: "What fills the context window",
+        timeframe: "Week 1",
+        summary:
+          "See everything competing for attention inside a single LLM request.",
+        learnItems: [
+          {
+            id: "ce-1-1",
+            label: "Signal vs noise audit",
+            detail:
+              "System rules, tool schemas, pasted files, old chat turns, and raw logs all share the same budget.",
+          },
+          {
+            id: "ce-1-2",
+            label: "Exact evidence beats summaries",
+            detail:
+              "Paste the failing line, type definition, or real JSON sample instead of vaguely describing it.",
+          },
+          {
+            id: "ce-1-3",
+            label: "Keep files small and discoverable",
+            detail:
+              "Clean naming, typed interfaces, and clear folders help both humans and AI read only what's relevant.",
+          },
+        ],
+        tools: ["AGENTS.md", "TypeScript Types", "Git Diff"],
+        checkpoint:
+          "Look at your last frustrating AI session and list what crucial fact was missing—or what junk misled it.",
+      },
+      {
+        number: "02",
+        title: "Repo-level context (AGENTS.md & docs)",
+        timeframe: "Week 2",
+        summary:
+          "Write short, factual repo guidance once so every coding agent follows your project conventions.",
+        learnItems: [
+          {
+            id: "ce-2-1",
+            label: "Build a tight AGENTS.md",
+            detail:
+              "Include stack versions, run/test commands, folder layout, design rules, and explicit 'don't touch' boundaries.",
+          },
+          {
+            id: "ce-2-2",
+            label: "Link deeper docs instead of pasting them",
+            detail:
+              "Point to specific docs/ files or scripts so the agent reads them only when a task actually touches that area.",
+          },
+        ],
+        tools: ["AGENTS.md", "README.md", "Architecture Notes"],
+        checkpoint:
+          "Add a crisp under-80-line AGENTS.md to one of your active GitHub repos.",
+      },
+      {
+        number: "03",
+        title: "Managing long sessions & memory",
+        timeframe: "Week 3",
+        summary:
+          "Stop long chats from repeating broken guesses or drifting away from your plan.",
+        learnItems: [
+          {
+            id: "ce-3-1",
+            label: "Reset or compact at clean milestones",
+            detail:
+              "After shipping one feature or fixing a big bug, write a 5-line handoff summary and start fresh.",
+          },
+          {
+            id: "ce-3-2",
+            label: "Keep a tiny working plan file",
+            detail:
+              "Save verified decisions, failing checks, and next steps in a short note so context survives resets.",
+          },
+          {
+            id: "ce-3-3",
+            label: "Trim noisy tool outputs",
+            detail:
+              "Filter build logs and API responses down to the relevant lines before sending them back into the prompt.",
+          },
+        ],
+        tools: ["Handoff Notes", "Scoped Search", "Filtered Logs"],
+        checkpoint:
+          "Run a multi-feature build using a 1-paragraph handoff note between sessions instead of one giant chat.",
+      },
+      {
+        number: "04",
+        title: "Dynamic context in apps",
+        timeframe: "Week 4",
+        summary:
+          "Apply the same discipline inside your own AI apps using structured retrieval and clear citations.",
+        learnItems: [
+          {
+            id: "ce-4-1",
+            label: "Assemble context intentionally per query",
+            detail:
+              "Pass only the user's current record, active doc snippets, and exact schema—not the entire database.",
+          },
+          {
+            id: "ce-4-2",
+            label: "Verify grounding & refusal behavior",
+            detail:
+              "Test what your app replies when the needed fact is missing from context so it admits uncertainty honestly.",
+          },
+        ],
+        tools: ["Gemini API", "Structured Outputs", "Grounding Checks"],
+        checkpoint:
+          "Compare answers from a messy full-dump prompt vs a trimmed, scoped context prompt on 5 test queries.",
+      },
+    ],
+    commonMistakes: [
+      "Pasting an entire 2,000-line file when only one 40-line function matters.",
+      "Writing a bloated 400-line AGENTS.md that gets stale in two weeks.",
+      "Staying inside one broken 60-turn chat hoping the model forgets its earlier mistake.",
+      "Describing UI bugs vaguely instead of sharing the screenshot, DOM rule, or exact error.",
+    ],
+    starterProject: {
+      title: "Repo Context Kit",
+      summary:
+        "Take one messy student project and make it easy for both new teammates and AI coding agents to work in safely.",
+      deliverables: [
+        "Under-80-line AGENTS.md with exact commands and repo rules.",
+        "Clean README pointing to key folders and setup steps.",
+        "One short SKILL.md or handoff template for repeatable changes.",
+      ],
+    },
+    resources: [
+      {
+        label: "AGENTS.md Open Format",
+        url: "https://agents.md/",
+        note: "Simple, portable convention for project-level coding agent instructions.",
+      },
+      {
+        label: "Agent Skills Specification",
+        url: "https://agentskills.io/specification",
+        note: "On-demand workflow loading without bloating base context.",
+      },
+      {
+        label: "Gemini API Docs",
+        url: "https://ai.google.dev/gemini-api/docs",
+        note: "Context windows, caching, structured outputs, and best practices.",
+      },
+      {
+        label: "MCP Official Getting Started",
+        url: "https://modelcontextprotocol.io/docs/getting-started/intro",
+        note: "Fetch live, scoped context from tools instead of pasting manually.",
+      },
+    ],
+    relatedSlugs: ["professional-vibe-coding", "agent-skills", "mcp"],
+  },
 ];

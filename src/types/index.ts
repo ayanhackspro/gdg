@@ -159,7 +159,13 @@ export interface RoadmapGuide {
   slug: string;
   title: string;
   shortTitle: string;
-  category: "AI & Coding" | "Cloud & Ops" | "Growth & Search" | "Web" | "Mobile";
+  category:
+    | "AI & Coding"
+    | "Agents & MCP"
+    | "Cloud & Ops"
+    | "Growth & Search"
+    | "Web"
+    | "Mobile";
   level: RoadmapLevel;
   accentColor: GoogleColorToken;
   readTime: string;

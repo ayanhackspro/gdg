@@ -17,9 +17,19 @@ export const metadata: Metadata = {
 
 const TRACK_COMBOS = [
   {
+    label: "AI Systems & Agents",
+    summary: "Go from sharp prompts to reusable skills, MCP servers, and bounded agents.",
+    dot: "#4285F4",
+    steps: [
+      { slug: "context-engineering", label: "Context Engineering" },
+      { slug: "agent-skills", label: "Agent Skills" },
+      { slug: "mcp", label: "MCP" },
+    ],
+  },
+  {
     label: "Solo Builder",
     summary: "Go from idea to a fast, discoverable live product.",
-    dot: "#4285F4",
+    dot: "#34A853",
     steps: [
       { slug: "full-stack-web", label: "Full-Stack Web" },
       { slug: "professional-vibe-coding", label: "Vibe Coding" },
@@ -28,22 +38,12 @@ const TRACK_COMBOS = [
   },
   {
     label: "Cloud & Infra",
-    summary: "Build an app, containerize it, automate CI/CD, and keep it up.",
+    summary: "Build an app, containerize it, automate CI/CD, and run agents safely.",
     dot: "#EA4335",
     steps: [
-      { slug: "full-stack-web", label: "Full-Stack Web" },
       { slug: "devops", label: "DevOps" },
-      { slug: "applied-ai", label: "Applied AI" },
-    ],
-  },
-  {
-    label: "Mobile & AI",
-    summary: "Ship a clean Material 3 app powered by real backend APIs.",
-    dot: "#34A853",
-    steps: [
-      { slug: "flutter-android", label: "Flutter" },
-      { slug: "applied-ai", label: "Applied AI" },
-      { slug: "devops", label: "DevOps" },
+      { slug: "ai-agents", label: "AI Agents" },
+      { slug: "mcp", label: "MCP" },
     ],
   },
 ];
@@ -91,9 +91,9 @@ export default function RoadmapsPage() {
             </h1>
 
             <p className="animate-soft-rise-delay-1 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5F6368] sm:text-lg">
-              Step-by-step guides for Vibe Coding, DevOps, SEO, Web, Flutter, and
-              AI — written by GDG on Campus at Amity University Patna. Track
-              progress in your browser or print any guide as PDF.
+              Step-by-step guides for Vibe Coding, MCP, Agent Skills, AI Agents,
+              Context Engineering, DevOps, SEO, Web, and Flutter. Track progress
+              in your browser or download any guide as PDF.
             </p>
 
             <div className="animate-soft-rise-delay-2 mt-7 flex flex-wrap items-center justify-center gap-3">
