@@ -16,12 +16,12 @@ export default function NotFound() {
           </p>
 
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#202124] sm:text-4xl">
-            Looks like this route isn&apos;t built yet.
+            This page doesn&apos;t exist.
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed text-[#5F6368] sm:text-base">
-            The page you&apos;re looking for may have moved or doesn&apos;t exist. Head
-            back home or explore upcoming community events.
+            The link might be old or the page was moved. Go back home or check our
+            events.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

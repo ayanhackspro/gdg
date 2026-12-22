@@ -132,3 +132,49 @@ export interface GalleryHighlight {
   accentColor: GoogleColorToken;
   isSample?: boolean;
 }
+
+export type RoadmapLevel = "Beginner" | "Beginner to Intermediate" | "All Levels";
+
+export interface RoadmapResourceLink {
+  label: string;
+  url: string;
+  note: string;
+}
+
+export interface RoadmapPhase {
+  number: string;
+  title: string;
+  timeframe: string;
+  summary: string;
+  learnItems: {
+    id: string;
+    label: string;
+    detail: string;
+  }[];
+  tools: string[];
+  checkpoint: string;
+}
+
+export interface RoadmapGuide {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  category: "AI & Coding" | "Cloud & Ops" | "Growth & Search" | "Web" | "Mobile";
+  level: RoadmapLevel;
+  accentColor: GoogleColorToken;
+  readTime: string;
+  tagline: string;
+  overview: string;
+  whoIsThisFor: string;
+  endGoal: string;
+  corePrinciples: string[];
+  phases: RoadmapPhase[];
+  commonMistakes: string[];
+  starterProject: {
+    title: string;
+    summary: string;
+    deliverables: string[];
+  };
+  resources: RoadmapResourceLink[];
+  relatedSlugs: string[];
+}

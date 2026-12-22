@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getAllEvents } from "@/lib/content";
+import { getAllEvents, getAllRoadmaps } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
-  const lastUpdated = new Date("2026-12-13T00:00:00Z");
+  const lastUpdated = new Date("2026-12-22T00:00:00Z");
 
   const staticRoutes = [
     "",
@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/events",
     "/projects",
     "/resources",
+    "/roadmaps",
     "/team",
     "/join",
   ].map((route) => ({
@@ -29,5 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...eventRoutes];
+  const roadmapRoutes = getAllRoadmaps().map((roadmap) => ({
+    url: `${baseUrl}/roadmaps/${roadmap.slug}`,
+    lastModified: lastUpdated,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...eventRoutes, ...roadmapRoutes];
 }

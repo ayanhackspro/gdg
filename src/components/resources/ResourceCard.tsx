@@ -60,10 +60,10 @@ export function ResourceCard({ resource }: ResourceCardProps) {
             href={resource.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1967D2] transition-colors hover:text-[#202124]"
+            className="press-feedback inline-flex items-center gap-1.5 text-sm font-semibold text-[#1967D2] hover:text-[#202124]"
           >
             <span>Open resource</span>
-            <ArrowUpRightIcon className="h-4 w-4" />
+            <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </div>

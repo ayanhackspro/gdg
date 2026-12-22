@@ -249,3 +249,68 @@ dialog.lightbox-dialog[open]::backdrop {
     }
   }
 }
+
+/* Subtle CSS-only gentle settle (SSR-safe, never stuck invisible) */
+@keyframes soft-rise {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: soft-rise 360ms var(--ease-out) both;
+}
+
+.animate-soft-rise-delay-1 {
+  animation: soft-rise 380ms var(--ease-out) 60ms both;
+}
+
+.animate-soft-rise-delay-2 {
+  animation: soft-rise 400ms var(--ease-out) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-rise,
+  .animate-soft-rise-delay-1,
+  .animate-soft-rise-delay-2 {
+    animation: none;
+  }
+}
+
+/* Crisp GDG-branded PDF / print output for roadmap guides */
+@media print {
+  header,
+  footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #202124 !important;
+    font-size: 11pt;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #5f6368;
+    word-break: break-all;
+  }
+}

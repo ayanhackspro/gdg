@@ -22,7 +22,7 @@ export function HeroSection() {
           {/* Left Editorial Column */}
           <div className="lg:col-span-6">
             <HeroEntrance delay={0}>
-              <h1 className="font-display text-[2.55rem] leading-[1.04] font-extrabold tracking-tight text-[#202124] sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="animate-soft-rise font-display text-[2.55rem] leading-[1.04] font-extrabold tracking-tight text-[#202124] sm:text-6xl lg:text-[4.25rem]">
                 <span className="sm:block">Build. </span>
                 <span className="text-[#4285F4] sm:block">Learn. </span>
                 <span className="inline-flex items-center gap-2.5 sm:gap-3">
@@ -36,18 +36,18 @@ export function HeroSection() {
             </HeroEntrance>
 
             <HeroEntrance delay={0.1}>
-              <p className="mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#5F6368] sm:mt-6 sm:text-lg lg:text-[1.15rem]">
-                A community of developers, innovators, and tech enthusiasts at{" "}
+              <p className="animate-soft-rise-delay-1 mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#5F6368] sm:mt-6 sm:text-lg lg:text-[1.15rem]">
+                A student developer community at{" "}
                 <strong className="font-semibold text-[#202124]">
                   Amity University Patna
                 </strong>
-                . Explore new technologies, build meaningful projects, and grow together.
+                . We run workshops, build projects, and learn new tech together.
               </p>
             </HeroEntrance>
 
             {/* Mobile-optimized paired CTA row / Desktop flex CTAs */}
             <HeroEntrance delay={0.15}>
-              <div className="mt-5 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+              <div className="animate-soft-rise-delay-2 mt-5 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Link
                   href="/events"
                   className="press-feedback inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#4285F4] px-4 py-3 text-[13px] font-semibold whitespace-nowrap text-white shadow-xs hover:bg-[#1967D2] hover:shadow-sm sm:px-7 sm:py-3.5 sm:text-sm"
@@ -95,7 +95,7 @@ export function HeroSection() {
           {/* Right Google I/O Geometric + Photography Composition */}
           <div className="lg:col-span-6">
             <HeroEntrance delay={0.12}>
-              <div className="relative mx-auto max-w-xl lg:max-w-none">
+              <div className="animate-soft-rise-delay-1 relative mx-auto max-w-xl lg:max-w-none">
                 {/* Geometric Google I/O accent shapes — cleanly contained on mobile */}
                 <div
                   className="absolute -top-2.5 -left-2.5 z-0 h-16 w-16 rounded-2xl bg-[#FBBC04]/85 sm:-top-5 sm:-left-5 sm:h-24 sm:w-24 sm:rounded-3xl lg:-top-6 lg:-left-6 lg:h-28 lg:w-28"
@@ -109,14 +109,14 @@ export function HeroSection() {
                 {/* Responsive Visual Mosaic */}
                 <div className="relative z-10 grid grid-cols-12 gap-3 sm:gap-4">
                   {/* Primary Wide Community Photo */}
-                  <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-2xl border border-[#DADCE0] bg-[#F8F9FA] shadow-sm sm:rounded-[1.75rem]">
+                  <div className="group relative col-span-12 aspect-[16/10] overflow-hidden rounded-2xl border border-[#DADCE0] bg-[#F8F9FA] shadow-sm sm:rounded-[1.75rem]">
                     <Image
                       src="/images/gallery-hackathon.jpg"
                       alt="Students collaborating around laptops and sticky notes during a developer hackathon"
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="object-cover"
+                      className="card-hover-media object-cover"
                     />
                     <div className="absolute right-2.5 bottom-2.5 rounded-full border border-[#DADCE0] bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#202124] shadow-xs backdrop-blur-xs sm:right-3 sm:bottom-3 sm:px-3.5 sm:py-1.5 sm:text-xs">
                       <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#EA4335]" />
@@ -134,7 +134,7 @@ export function HeroSection() {
                         <span className="h-3.5 w-3.5 rounded-br-lg rounded-tl-lg bg-[#34A853]" />
                       </div>
                       <span className="font-display text-xs font-bold text-[#202124]">
-                        Code. Design. Ship together.
+                        Code, design and ship together.
                       </span>
                     </div>
                     <Link
@@ -147,13 +147,13 @@ export function HeroSection() {
                   </div>
 
                   {/* Secondary Bottom Left Photo (sm+) */}
-                  <div className="relative col-span-7 hidden aspect-[16/11] overflow-hidden rounded-3xl border border-[#DADCE0] bg-[#F8F9FA] shadow-xs sm:block">
+                  <div className="group relative col-span-7 hidden aspect-[16/11] overflow-hidden rounded-3xl border border-[#DADCE0] bg-[#F8F9FA] shadow-xs sm:block">
                     <Image
                       src="/images/gallery-workshop.jpg"
                       alt="Mentor guiding peers through code on a laptop at a campus workshop"
                       fill
                       sizes="(max-width: 1024px) 60vw, 28vw"
-                      className="object-cover"
+                      className="card-hover-media object-cover"
                     />
                   </div>
 
@@ -174,7 +174,7 @@ export function HeroSection() {
                     </div>
 
                     <p className="font-display text-sm leading-snug font-bold text-[#202124] sm:text-base">
-                      Code. Design. Ship together on campus.
+                      Code, design and ship together.
                     </p>
                   </div>
                 </div>

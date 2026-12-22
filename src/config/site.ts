@@ -9,8 +9,11 @@ export const siteConfig = {
   location: "Patna, Bihar, India",
   tagline: "Build. Learn. Connect.",
   description:
-    "Google Developer Group (GDG) on Campus at Amity University Patna — a student-led developer community for workshops, hackathons, projects, and peer-to-peer technical learning.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://gdg-aup.example.com",
+    "GDG on Campus at Amity University Patna. A student-run developer community for workshops, hackathons, projects, and learning together.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://gdgocaup.vercel.app").replace(
+    /\/+$/,
+    ""
+  ),
   academicYear: "2026–27",
 
   links: {
@@ -46,11 +49,11 @@ export const siteConfig = {
     { href: "/about", label: "About" },
     { href: "/events", label: "Events" },
     { href: "/projects", label: "Projects" },
+    { href: "/roadmaps", label: "Roadmaps" },
     { href: "/resources", label: "Resources" },
     { href: "/team", label: "Team" },
-    { href: "/join", label: "Join Us" },
   ],
 
   disclaimer:
-    "GDG on Campus – Amity University Patna is an independent, student-run developer community at Amity University Patna. It is part of the Google Developer Groups on Campus program and is not a corporate website of or operated by Google LLC.",
+    "GDG on Campus – Amity University Patna is a student-run developer community at Amity University Patna. It's part of the Google Developer Groups on Campus program, not a corporate website of or operated by Google LLC.",
 } as const;

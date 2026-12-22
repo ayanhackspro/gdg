@@ -20,7 +20,8 @@ const MOBILE_ROUTE_DOTS: Record<string, string> = {
   "/about": "#EA4335",
   "/events": "#FBBC04",
   "/projects": "#34A853",
-  "/resources": "#4285F4",
+  "/roadmaps": "#4285F4",
+  "/resources": "#FBBC04",
   "/team": "#EA4335",
 };
 
@@ -45,8 +46,7 @@ export function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // Avoid duplicating /join right above the primary "Join Community" CTA in the mobile menu
-  const mobileLinks = siteConfig.navLinks.filter((link) => link.href !== "/join");
+  const mobileLinks = siteConfig.navLinks;
   const { links } = siteConfig;
 
   return (
@@ -83,7 +83,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-3.5 ${
                   active
                     ? "bg-[#E8F0FE] text-[#1967D2]"
                     : "text-[#5F6368] hover:bg-[#F8F9FA] hover:text-[#202124]"

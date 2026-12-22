@@ -1,11 +1,13 @@
 import { eventsData } from "@/data/events";
 import { projectsData } from "@/data/projects";
 import { resourcesData } from "@/data/resources";
+import { roadmapsData } from "@/data/roadmaps";
 import { teamMembers } from "@/data/team";
 import type {
   CommunityEvent,
   CommunityProject,
   LearningResource,
+  RoadmapGuide,
   TeamMember,
 } from "@/types";
 
@@ -39,4 +41,18 @@ export function getResourcesByIds(ids: string[]): LearningResource[] {
 
 export function getFeaturedProjects(): CommunityProject[] {
   return projectsData.filter((project) => project.featured);
+}
+
+export function getAllRoadmaps(): RoadmapGuide[] {
+  return roadmapsData;
+}
+
+export function getRoadmapBySlug(slug: string): RoadmapGuide | undefined {
+  return roadmapsData.find((roadmap) => roadmap.slug === slug);
+}
+
+export function getRelatedRoadmaps(slugs: string[]): RoadmapGuide[] {
+  return slugs
+    .map((slug) => roadmapsData.find((r) => r.slug === slug))
+    .filter((r): r is RoadmapGuide => Boolean(r));
 }

@@ -10,6 +10,7 @@ import {
   ResetIcon,
   SearchIcon,
 } from "@/components/common/PremiumIcons";
+import { InstagramIcon, LinkedInIcon } from "@/components/common/BrandIcons";
 import { siteConfig } from "@/config/site";
 import type { CommunityEvent, EventCategory, EventStatus } from "@/types";
 import { EventCard } from "@/components/events/EventCard";
@@ -66,18 +67,46 @@ export function EventsExplorer({ events }: EventsExplorerProps) {
           No events published yet
         </h2>
         <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#5F6368] sm:text-base">
-          Confirmed workshops, hackathons, and meetups will appear here. Visit our
-          official GDG chapter portal for live announcements and RSVPs.
+          Confirmed workshops, hackathons, and meetups will show up here. Check our GDG
+          chapter page for live updates and RSVPs.
         </p>
-        <a
-          href={siteConfig.links.officialGdgPlatform.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="press-feedback mt-7 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#4285F4] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1967D2]"
-        >
-          <span>Open GDG Chapter Portal</span>
-          <ArrowUpRightIcon className="h-4 w-4" />
-        </a>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={siteConfig.links.officialGdgPlatform.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press-feedback inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#4285F4] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1967D2]"
+          >
+            <span>Open GDG Chapter Portal</span>
+            <ArrowUpRightIcon className="h-4 w-4" />
+          </a>
+
+          {siteConfig.links.instagram.isConfigured &&
+            siteConfig.links.instagram.url && (
+              <a
+                href={siteConfig.links.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press-feedback inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-5 py-3 text-sm font-semibold text-[#202124] hover:bg-[#F1F3F4]"
+              >
+                <InstagramIcon className="h-4 w-4 text-[#EA4335]" />
+                <span>Instagram</span>
+              </a>
+            )}
+
+          {siteConfig.links.linkedin.isConfigured &&
+            siteConfig.links.linkedin.url && (
+              <a
+                href={siteConfig.links.linkedin.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press-feedback inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-5 py-3 text-sm font-semibold text-[#202124] hover:bg-[#F1F3F4]"
+              >
+                <LinkedInIcon className="h-4 w-4 text-[#4285F4]" />
+                <span>LinkedIn</span>
+              </a>
+            )}
+        </div>
       </div>
     );
   }

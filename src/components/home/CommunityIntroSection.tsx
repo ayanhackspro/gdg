@@ -10,7 +10,7 @@ const PILLARS = [
   {
     number: "01",
     title: "Learn",
-    description: "Discover technologies and improve your skills.",
+    description: "Pick up new tools and get better at the basics.",
     colorHex: "#4285F4",
     textColor: "text-[#1967D2]",
     Icon: LearnPillarIcon,
@@ -18,7 +18,7 @@ const PILLARS = [
   {
     number: "02",
     title: "Build",
-    description: "Turn ideas into working projects.",
+    description: "Turn ideas into working projects with a team.",
     colorHex: "#EA4335",
     textColor: "text-[#C5221F]",
     Icon: BuildPillarIcon,
@@ -26,7 +26,7 @@ const PILLARS = [
   {
     number: "03",
     title: "Connect",
-    description: "Meet developers, mentors, and fellow learners.",
+    description: "Meet other students, mentors, and people who like building.",
     colorHex: "#34A853",
     textColor: "text-[#137333]",
     Icon: ConnectPillarIcon,
@@ -51,8 +51,8 @@ export function CommunityIntroSection() {
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <p className="text-base leading-relaxed text-[#5F6368] sm:text-lg">
-                GDG on Campus brings students together to explore technology, share
-                knowledge, experiment with ideas, and create real-world solutions.
+                We get students together to try out new tech, share what we know, and
+                build things that actually work.
               </p>
             </Reveal>
           </div>

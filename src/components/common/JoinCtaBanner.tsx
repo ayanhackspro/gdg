@@ -30,21 +30,21 @@ export function JoinCtaBanner() {
           />
 
           <div className="relative z-10 max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-3.5 py-1 font-mono text-xs font-medium text-[#5F6368]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-3.5 py-1 font-mono text-[11px] font-medium text-[#5F6368] sm:text-xs sm:whitespace-nowrap">
               <span className="h-2 w-2 rounded-full bg-[#34A853]" aria-hidden="true" />
               Open to all students at Amity University Patna
             </span>
 
             <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#202124] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-              Your next big idea starts here.
+              Want to build with us?
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-[#5F6368] sm:text-lg">
-              Whether you&apos;re just starting with technology or already building
-              something exciting, there&apos;s a place for you here.
+              Just starting out or already shipping projects, either way you&apos;re
+              welcome here.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/join"
                 className="press-feedback inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#4285F4] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#1967D2] hover:shadow-sm"

@@ -67,12 +67,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sameAs = [
+    siteConfig.links.officialGdgPlatform.url,
+    siteConfig.links.instagram.isConfigured ? siteConfig.links.instagram.url : "",
+    siteConfig.links.linkedin.isConfigured ? siteConfig.links.linkedin.url : "",
+    siteConfig.links.github.isConfigured ? siteConfig.links.github.url : "",
+  ].filter(Boolean);
+
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/gdg-mark.svg`,
+    sameAs,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Patna",

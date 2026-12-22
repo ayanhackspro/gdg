@@ -137,8 +137,8 @@ export function CommunityHighlightsSection() {
         <SectionHeader
           eyebrow="Community Highlights"
           accent="yellow"
-          title="Snapshots of learning, pairing, and shipping together."
-          description="Workshops, hackathons, technical sessions, and campus meetups across Amity University Patna."
+          title="Moments from workshops, sprints, and meetups."
+          description="A quick look at how we run sessions across Amity University Patna."
         />
 
         {/* Editorial Asymmetric Gallery */}

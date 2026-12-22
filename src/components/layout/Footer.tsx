@@ -35,8 +35,8 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5F6368]">
-              A student-led developer community at {siteConfig.campusName}, {siteConfig.location}.
-              Focused on hands-on workshops, open collaboration, and learning together.
+              Student-run developer community at {siteConfig.campusName}, {siteConfig.location}.
+              Workshops, study jams, hackathons, and learning together.
             </p>
 
             <div className="mt-5 flex items-center gap-3">
@@ -116,6 +116,14 @@ export function Footer() {
                   className="text-[#202124] transition-colors hover:text-[#1967D2]"
                 >
                   Resources
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/roadmaps"
+                  className="text-[#202124] transition-colors hover:text-[#1967D2]"
+                >
+                  Roadmaps
                 </Link>
               </li>
             </ul>

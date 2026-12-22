@@ -1,14 +1,14 @@
 import type { LearningResource } from "@/types";
 
 /**
- * Curated official developer learning resources for GDG on Campus – Amity University Patna.
+ * Official developer learning resources for GDG on Campus – Amity University Patna.
  */
 export const resourcesData: LearningResource[] = [
   {
     id: "res-gemini-quickstart",
     title: "Gemini API Developer Documentation",
     description:
-      "Official Google AI developer guides covering structured JSON outputs, function calling, multimodal inputs, and SDK quickstarts.",
+      "Official Google AI docs for structured outputs, function calling, multimodal prompts, and quickstarts.",
     category: "Google Technologies",
     thumbnail: "/images/project-dev-notes.svg",
     thumbnailAlt: "Developer documentation interface preview",
@@ -20,7 +20,7 @@ export const resourcesData: LearningResource[] = [
     id: "res-flutter-docs",
     title: "Flutter & Material 3 Official Docs",
     description:
-      "Comprehensive widgets, layout fundamentals, and adaptive Material Design 3 theming guides directly from the Flutter team.",
+      "Widgets, layouts, and Material Design 3 theming straight from the Flutter docs.",
     category: "Documentation",
     thumbnail: "/images/project-campus-pulse.svg",
     thumbnailAlt: "Flutter Material 3 cross-platform app layout",
@@ -32,7 +32,7 @@ export const resourcesData: LearningResource[] = [
     id: "res-firebase-starter",
     title: "Firebase Build & Hosting Guides",
     description:
-      "Authentication, Firestore data modeling, and rapid hackathon deployment guides tailored for student web and mobile teams.",
+      "Auth, Firestore setup, and fast hosting guides that work well for hackathon projects.",
     category: "Google Technologies",
     thumbnail: "/images/project-civic-sense.svg",
     thumbnailAlt: "Cloud dashboard and mapping interface",
@@ -44,7 +44,7 @@ export const resourcesData: LearningResource[] = [
     id: "res-web-roadmap",
     title: "Web.dev Modern Web Fundamentals",
     description:
-      "Curated tutorials on Core Web Vitals, semantic HTML, responsive CSS, accessibility, and browser performance engineering.",
+      "Guides on Core Web Vitals, HTML, responsive CSS, accessibility, and page performance.",
     category: "Learning Roadmaps",
     thumbnail: "/images/gallery-meetup.jpg",
     thumbnailAlt: "Students learning modern web engineering",
@@ -56,7 +56,7 @@ export const resourcesData: LearningResource[] = [
     id: "res-cloud-docs",
     title: "Google Cloud Skills Boost & Labs",
     description:
-      "Structured hands-on cloud labs covering containers, Cloud Run, networking basics, and serverless architectures.",
+      "Hands-on cloud labs covering containers, Cloud Run, networking basics, and serverless apps.",
     category: "Tutorials",
     thumbnail: "/images/gallery-techtalk.svg",
     thumbnailAlt: "Technical talk presentation on cloud architecture",
@@ -68,7 +68,7 @@ export const resourcesData: LearningResource[] = [
     id: "res-design-systems",
     title: "Material Design 3 Guidelines & Tokens",
     description:
-      "Color roles, type scale, elevation, motion tokens, and accessible contrast practices from Google's official Material 3 specification.",
+      "Colour roles, type scale, spacing, and contrast guidelines from the official Material 3 docs.",
     category: "Developer Tools",
     thumbnail: "/images/project-campus-pulse.svg",
     thumbnailAlt: "Material Design 3 interface showcase",
